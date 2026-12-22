@@ -1,0 +1,27 @@
+﻿@page "/weather"
+@inject HttpClient Http
+
+<h3>Weather Forecast</h3>
+
+@if (forecasts == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <ul>
+        @foreach (var forecast in forecasts)
+        {
+            <li>@forecast</li>
+        }
+    </ul>
+}
+
+@code {
+    private string[]? forecasts;
+
+    protected override async Task OnInitializedAsync()
+    {
+        forecasts = await Http.GetFromJsonAsync<string[]>("api/weather");
+    }
+}
